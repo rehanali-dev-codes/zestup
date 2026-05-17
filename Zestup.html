@@ -1,0 +1,1760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZestUp — Digital Presence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #1A1A0E;
+    --gold: #D4A017;
+    --gold-light: #F0C040;
+    --cream: #F5E6C8;
+    --leaf: #4A7C3F;
+    --rust: #B5451B;
+    --white: #FAFAF8;
+    --ig-blue: #0095F6;
+    --ig-border: #DBDBDB;
+    --wa-green: #25D366;
+    --wa-dark: #075E54;
+    --wa-bg: #ECE5DD;
+    --wa-bubble: #DCF8C6;
+    --wa-header: #128C7E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #0D0D07;
+    color: var(--white);
+    min-height: 100vh;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    text-align: center;
+    padding: 60px 20px 40px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,160,23,0.15) 0%, transparent 70%);
+    border-bottom: 0.5px solid rgba(212,160,23,0.2);
+  }
+  .hero-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+  .hero-logo span { color: var(--white); }
+  .hero-sub {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: rgba(245,230,200,0.5);
+    margin-top: 8px;
+    text-transform: uppercase;
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--cream);
+    margin-top: 16px;
+    opacity: 0.8;
+  }
+
+  /* ── TAB NAV ── */
+  .nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 24px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,7,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid rgba(255,255,255,0.06);
+  }
+  .nav-btn {
+    padding: 10px 22px;
+    border-radius: 100px;
+    border: 1px solid rgba(212,160,23,0.3);
+    background: transparent;
+    color: rgba(245,230,200,0.6);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    letter-spacing: 0.3px;
+  }
+  .nav-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--night);
+    font-weight: 600;
+  }
+
+  /* ── SECTIONS ── */
+  .section { display: none; padding: 40px 20px 80px; max-width: 1100px; margin: 0 auto; }
+  .section.active { display: block; animation: fadeUp 0.4s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: rgba(245,230,200,0.5);
+    margin-bottom: 36px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── PHONE FRAME ── */
+  .phone-wrap {
+    display: flex;
+    justify-content: center;
+    gap: 36px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .phone-frame {
+    width: 320px;
+    background: #111;
+    border-radius: 44px;
+    border: 2px solid #333;
+    padding: 14px 10px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .phone-notch {
+    width: 100px;
+    height: 28px;
+    background: #111;
+    border-radius: 0 0 20px 20px;
+    margin: 0 auto 8px;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .notch-camera { width: 10px; height: 10px; border-radius: 50%; background: #1a1a1a; border: 1.5px solid #2a2a2a; }
+  .phone-screen {
+    border-radius: 32px;
+    overflow: hidden;
+    background: #fff;
+    min-height: 580px;
+  }
+  .phone-label {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(245,230,200,0.35);
+    margin-top: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ─────────────────────────────────
+     INSTAGRAM SCREEN
+  ───────────────────────────────── */
+  .ig-screen { background: #fff; font-family: -apple-system, 'Helvetica Neue', sans-serif; }
+
+  /* IG Status Bar */
+  .ig-status {
+    background: #fff;
+    padding: 10px 16px 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #000;
+  }
+  .ig-status-icons { display: flex; gap: 5px; align-items: center; }
+  .ig-status-icons svg { width: 14px; height: 14px; fill: #000; }
+
+  /* IG Top Bar */
+  .ig-topbar {
+    background: #fff;
+    padding: 4px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.5px solid #e0e0e0;
+  }
+  .ig-username-top {
+    font-weight: 700;
+    font-size: 15px;
+    color: #000;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .ig-username-top .lock { font-size: 12px; opacity: 0.5; }
+  .ig-topbar-icons { display: flex; gap: 14px; }
+  .ig-topbar-icons svg { width: 22px; height: 22px; fill: #000; }
+
+  /* IG Profile */
+  .ig-profile-header {
+    padding: 14px 14px 12px;
+    background: #fff;
+  }
+  .ig-profile-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+  }
+  .ig-avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    padding: 2.5px;
+    flex-shrink: 0;
+  }
+  .ig-avatar-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .ig-stats {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    text-align: center;
+  }
+  .ig-stat-num {
+    font-size: 16px;
+    font-weight: 700;
+    color: #000;
+    display: block;
+    line-height: 1;
+  }
+  .ig-stat-label {
+    font-size: 11px;
+    color: #737373;
+    display: block;
+    margin-top: 3px;
+  }
+  .ig-bio-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 2px;
+  }
+  .ig-bio-cat {
+    font-size: 11px;
+    color: #737373;
+    margin-bottom: 4px;
+  }
+  .ig-bio-text {
+    font-size: 12px;
+    color: #000;
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+  .ig-bio-link {
+    font-size: 12px;
+    color: var(--ig-blue);
+    font-weight: 600;
+  }
+  .ig-buttons {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .ig-btn {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid #dbdbdb;
+    background: #efefef;
+    font-size: 12px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+    cursor: pointer;
+  }
+  .ig-btn-blue {
+    background: var(--ig-blue);
+    border-color: var(--ig-blue);
+    color: #fff;
+  }
+
+  /* IG Highlights */
+  .ig-highlights {
+    padding: 10px 10px 8px;
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    background: #fff;
+    border-bottom: 0.5px solid #e0e0e0;
+  }
+  .ig-highlight {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .ig-highlight-ring {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    border: 2px solid #dbdbdb;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .ig-highlight-inner {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .ig-highlight-label {
+    font-size: 10px;
+    color: #000;
+    text-align: center;
+    max-width: 56px;
+  }
+
+  /* IG Grid */
+  .ig-grid-tabs {
+    display: flex;
+    border-bottom: 0.5px solid #e0e0e0;
+    background: #fff;
+  }
+  .ig-grid-tab {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border-bottom: 2px solid transparent;
+  }
+  .ig-grid-tab.active { border-bottom-color: #000; }
+  .ig-grid-tab svg { width: 20px; height: 20px; fill: #737373; }
+  .ig-grid-tab.active svg { fill: #000; }
+
+  .ig-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #fff;
+  }
+  .ig-post {
+    aspect-ratio: 1;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+  }
+  .ig-post-bg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Post color themes */
+  .p1 { background: linear-gradient(135deg, #1A1A0E 0%, #2a2600 100%); }
+  .p2 { background: linear-gradient(135deg, #2d1a0e 0%, #4a2010 100%); }
+  .p3 { background: linear-gradient(135deg, #0e1a0e 0%, #1a2d0e 100%); }
+  .p4 { background: linear-gradient(135deg, #1a1510 0%, #2d2415 100%); }
+  .p5 { background: linear-gradient(135deg, #1a0e0e 0%, #2d1515 100%); }
+  .p6 { background: linear-gradient(135deg, #0e0e1a 0%, #15152d 100%); }
+  .p7 { background: linear-gradient(135deg, #1a1a0e 0%, #3d3200 100%); }
+  .p8 { background: linear-gradient(135deg, #0e1a15 0%, #15352a 100%); }
+  .p9 { background: linear-gradient(135deg, #1a1208 0%, #3d2a0a 100%); }
+
+  .ig-post-overlay {
+    position: absolute;
+    bottom: 5px; left: 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+  .ig-post-tag {
+    font-size: 8px;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: rgba(0,0,0,0.5);
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .ig-post-z {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212,160,23,0.4);
+  }
+  .ig-post-dots {
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 14px; height: 14px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+  .ig-post-dot { background: rgba(255,255,255,0.6); border-radius: 50%; }
+
+
+  /* ─────────────────────────────────
+     WHATSAPP SCREEN
+  ───────────────────────────────── */
+  .wa-screen { background: var(--wa-bg); font-family: -apple-system, 'Helvetica Neue', sans-serif; display: flex; flex-direction: column; }
+
+  .wa-header {
+    background: var(--wa-header);
+    padding: 36px 12px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+  }
+  .wa-back { font-size: 18px; color: #fff; opacity: 0.9; }
+  .wa-avatar-sm {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--night);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+  .wa-header-info { flex: 1; }
+  .wa-header-name { font-size: 14px; font-weight: 600; }
+  .wa-header-status { font-size: 11px; opacity: 0.8; }
+  .wa-header-icons { display: flex; gap: 16px; font-size: 18px; opacity: 0.9; }
+
+  .wa-catalog-banner {
+    background: linear-gradient(135deg, var(--night) 0%, #2a2600 100%);
+    margin: 8px;
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(212,160,23,0.3);
+  }
+  .wa-catalog-logo {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--night);
+    flex-shrink: 0;
+  }
+  .wa-catalog-info { flex: 1; }
+  .wa-catalog-name { font-size: 13px; font-weight: 700; color: #fff; }
+  .wa-catalog-desc { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+  .wa-catalog-badge {
+    background: var(--wa-green);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .wa-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #667781;
+    padding: 10px 14px 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .wa-product {
+    background: #fff;
+    margin: 0 8px 6px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .wa-product-img {
+    width: 72px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    position: relative;
+  }
+  .wa-p1-bg { background: linear-gradient(135deg, #1A1A0E, #3d3200); }
+  .wa-p2-bg { background: linear-gradient(135deg, #1a1a0e, #0e2d1a); }
+  .wa-p3-bg { background: linear-gradient(135deg, #1a0e0e, #3d1500); }
+  .wa-product-img-z {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .wa-product-info { flex: 1; padding: 10px 12px; }
+  .wa-product-name { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 3px; }
+  .wa-product-desc { font-size: 11px; color: #667781; line-height: 1.4; margin-bottom: 6px; }
+  .wa-product-price { font-size: 14px; font-weight: 700; color: var(--wa-dark); }
+  .wa-product-actions { display: flex; align-items: center; justify-content: flex-end; }
+  .wa-add-btn {
+    background: var(--wa-green);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .wa-chat-msg {
+    background: var(--wa-bubble);
+    margin: 4px 8px;
+    padding: 8px 10px;
+    border-radius: 12px 12px 0 12px;
+    font-size: 12px;
+    color: #111;
+    max-width: 80%;
+    align-self: flex-end;
+    margin-left: auto;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .wa-chat-time { font-size: 10px; color: #667781; text-align: right; margin-top: 3px; }
+  .wa-chat-recv {
+    background: #fff;
+    margin: 4px 8px;
+    padding: 8px 10px;
+    border-radius: 12px 12px 12px 0;
+    font-size: 12px;
+    color: #111;
+    max-width: 80%;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .wa-chat-area { padding: 6px 0; }
+  .wa-input-bar {
+    background: #f0f0f0;
+    margin: 6px 8px;
+    border-radius: 24px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #aaa;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .wa-input-mic { margin-left: auto; font-size: 18px; }
+
+  /* ─────────────────────────────────
+     WEBSITE SCREEN
+  ───────────────────────────────── */
+  .web-screen {
+    background: #fff;
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+  }
+
+  .web-browser-bar {
+    background: #f1f3f4;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .web-dots { display: flex; gap: 5px; }
+  .web-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .web-dot-r { background: #ff5f57; }
+  .web-dot-y { background: #ffbd2e; }
+  .web-dot-g { background: #28c840; }
+  .web-url-bar {
+    flex: 1;
+    background: #fff;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: #5f6368;
+    border: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .web-lock { font-size: 9px; }
+
+  .web-hero {
+    background: var(--night);
+    padding: 28px 20px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .web-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.25), transparent 70%);
+  }
+  .web-logo-lg {
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .web-logo-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(245,230,200,0.5);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .web-tagline {
+    font-style: italic;
+    font-size: 16px;
+    color: var(--cream);
+    margin: 14px 0 18px;
+    position: relative;
+  }
+  .web-cta {
+    background: var(--gold);
+    color: var(--night);
+    border: none;
+    border-radius: 100px;
+    padding: 9px 22px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.3px;
+  }
+  .web-badges {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .web-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    border: 1px solid rgba(212,160,23,0.4);
+    color: rgba(245,230,200,0.7);
+    letter-spacing: 0.5px;
+  }
+
+  .web-products {
+    padding: 18px 14px;
+    background: #fafaf8;
+  }
+  .web-products-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--night);
+    margin-bottom: 12px;
+    text-align: center;
+  }
+  .web-product-row {
+    display: flex;
+    gap: 8px;
+  }
+  .web-product-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .web-product-thumb {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    position: relative;
+  }
+  .wpt1 { background: linear-gradient(135deg, #1A1A0E, #3d3200); }
+  .wpt2 { background: linear-gradient(135deg, #1a1a0e, #0e2d1a); }
+  .wpt3 { background: linear-gradient(135deg, #2d1a0e, #4a2010); }
+  .web-product-thumb-z {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .web-product-thumb-name {
+    position: absolute;
+    bottom: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 7px;
+    font-weight: 700;
+    color: rgba(212,160,23,0.8);
+    letter-spacing: 0.5px;
+  }
+  .web-product-body { padding: 8px; }
+  .web-product-name { font-family: 'DM Sans', sans-serif; font-size: 10px; font-weight: 700; color: var(--night); margin-bottom: 2px; }
+  .web-product-price { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 700; color: var(--rust); }
+  .web-product-btn {
+    width: 100%;
+    background: var(--night);
+    color: var(--gold);
+    border: none;
+    border-radius: 6px;
+    padding: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+  }
+
+  .web-stats {
+    background: var(--night);
+    padding: 16px 14px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+  }
+  .web-stat-num {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+  .web-stat-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    color: rgba(245,230,200,0.5);
+    display: block;
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .web-reviews {
+    padding: 16px 14px;
+    background: #fafaf8;
+  }
+  .web-reviews-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--night);
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .web-review {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+  }
+  .web-review-stars { color: var(--gold); font-size: 11px; margin-bottom: 4px; }
+  .web-review-text { font-family: 'DM Sans', sans-serif; font-size: 11px; color: #333; font-style: italic; line-height: 1.4; }
+  .web-review-author { font-family: 'DM Sans', sans-serif; font-size: 10px; color: #888; margin-top: 4px; font-style: normal; }
+
+  .web-footer {
+    background: var(--night);
+    padding: 14px;
+    text-align: center;
+  }
+  .web-footer-logo {
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .web-footer-links {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: rgba(245,230,200,0.4);
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .web-footer-copy {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    color: rgba(245,230,200,0.25);
+    margin-top: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ─────────────────────────────────
+     INSTAGRAM REEL SCREEN
+  ───────────────────────────────── */
+  .ig-reel-screen { background: #000; }
+  .reel-video {
+    height: 420px;
+    background: linear-gradient(160deg, #1A1A0E 0%, #2a1a00 30%, #1a0e00 60%, #0e0e1a 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .reel-bg-glow {
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.3), transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+  }
+  .reel-bar-visual {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .reel-bar-img {
+    width: 140px;
+    height: 64px;
+    background: var(--night);
+    border-radius: 10px;
+    border: 2px solid rgba(212,160,23,0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    box-shadow: 0 0 40px rgba(212,160,23,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+  .reel-bar-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .reel-bar-sublabel {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px;
+    color: rgba(212,160,23,0.7);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+  .reel-bar-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .reel-ingredients {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .reel-ing {
+    font-size: 20px;
+    filter: drop-shadow(0 0 8px rgba(212,160,23,0.4));
+  }
+  .reel-right-actions {
+    position: absolute;
+    right: 10px;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .reel-action { text-align: center; color: #fff; }
+  .reel-action-icon { font-size: 26px; display: block; }
+  .reel-action-count { font-family: 'DM Sans', sans-serif; font-size: 11px; margin-top: 3px; }
+  .reel-bottom {
+    position: absolute;
+    bottom: 14px; left: 12px; right: 60px;
+  }
+  .reel-username {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 6px;
+  }
+  .reel-follow-btn {
+    font-size: 11px;
+    font-weight: 600;
+    border: 1px solid #fff;
+    border-radius: 6px;
+    padding: 1px 8px;
+    color: #fff;
+    cursor: pointer;
+  }
+  .reel-caption {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #fff;
+    line-height: 1.5;
+  }
+  .reel-hashtags { color: rgba(255,255,255,0.6); font-size: 11px; margin-top: 3px; }
+  .reel-music {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .reel-bar-bottom {
+    background: #000;
+    padding: 8px 14px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+  }
+  .reel-nav { font-size: 22px; color: rgba(255,255,255,0.7); }
+  .reel-nav.active { color: #fff; }
+
+  /* ─────────────────────────────────
+     DESKTOP — SLIDE SECTION
+  ───────────────────────────────── */
+  .desktop-section {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .desktop-frame {
+    background: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #333;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+  }
+  .desktop-topbar {
+    background: #2d2d2d;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    gap: 8px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .dt-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dt-r { background: #ff5f57; } .dt-y { background: #ffbd2e; } .dt-g { background: #28c840; }
+  .desktop-url {
+    flex: 1;
+    background: #3d3d3d;
+    border-radius: 8px;
+    height: 22px;
+    margin: 0 14px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: #aaa;
+    gap: 5px;
+  }
+
+  .website-full {
+    background: #fafaf8;
+    min-height: 400px;
+    overflow: hidden;
+  }
+  .wf-nav {
+    background: var(--night);
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(212,160,23,0.2);
+  }
+  .wf-nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .wf-nav-links {
+    display: flex;
+    gap: 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(245,230,200,0.6);
+  }
+  .wf-nav-links span { cursor: pointer; }
+  .wf-nav-links span:hover { color: var(--gold); }
+  .wf-nav-cta {
+    background: var(--gold);
+    color: var(--night);
+    border: none;
+    border-radius: 100px;
+    padding: 7px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wf-hero {
+    background: linear-gradient(135deg, var(--night) 0%, #1a1200 50%, #0e1a00 100%);
+    padding: 60px 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wf-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,160,23,0.15), transparent 70%);
+  }
+  .wf-hero-text { flex: 1; position: relative; z-index: 1; }
+  .wf-hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .wf-hero-h1 {
+    font-size: 40px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 8px;
+  }
+  .wf-hero-h1 em { color: var(--gold); font-style: normal; }
+  .wf-hero-tagline {
+    font-style: italic;
+    font-size: 18px;
+    color: rgba(245,230,200,0.7);
+    margin-bottom: 20px;
+  }
+  .wf-hero-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+  .wf-badge {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(212,160,23,0.4);
+    color: rgba(245,230,200,0.7);
+  }
+  .wf-cta-row { display: flex; gap: 12px; align-items: center; }
+  .wf-btn-primary {
+    background: var(--gold);
+    color: var(--night);
+    border: none;
+    border-radius: 100px;
+    padding: 12px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .wf-btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(245,230,200,0.3);
+    border-radius: 100px;
+    padding: 12px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .wf-hero-visual {
+    width: 240px;
+    height: 240px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #2a2000, #1a1a0e);
+    border: 1px solid rgba(212,160,23,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .wf-hero-visual::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  }
+  .wf-bar-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: 0 0 40px rgba(212,160,23,0.4);
+  }
+  .wf-bar-tagline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    color: rgba(212,160,23,0.6);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .wf-bar-ings {
+    display: flex;
+    gap: 8px;
+    font-size: 20px;
+    margin-top: 6px;
+  }
+
+  .wf-products-section {
+    padding: 50px 40px;
+    background: #fafaf8;
+  }
+  .wf-products-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .wf-products-title {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--night);
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .wf-product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .wf-product-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .wf-product-card:hover { transform: translateY(-4px); }
+  .wf-product-img {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .wf-p1 { background: linear-gradient(135deg, #1A1A0E 0%, #3d3200 100%); }
+  .wf-p2 { background: linear-gradient(135deg, #1a1a0e 0%, #0e2d1a 100%); }
+  .wf-p3 { background: linear-gradient(135deg, #2d1a0e 0%, #1a0e0e 100%); }
+  .wf-product-z {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212,160,23,0.3);
+  }
+  .wf-product-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: rgba(212,160,23,0.9);
+    color: var(--night);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+  .wf-product-body { padding: 16px; }
+  .wf-product-name-lg {
+    font-size: 14px;
+    font-weight: 900;
+    color: var(--night);
+    margin-bottom: 4px;
+  }
+  .wf-product-flavor {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: #888;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .wf-product-tags { display: flex; gap: 5px; margin-bottom: 12px; flex-wrap: wrap; }
+  .wf-product-tag {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #555;
+  }
+  .wf-product-price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .wf-product-price-lg {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--rust);
+  }
+  .wf-order-btn {
+    background: var(--night);
+    color: var(--gold);
+    border: none;
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .wf-order-btn:hover { background: var(--gold); color: var(--night); }
+
+  .wf-trust {
+    background: var(--night);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+  }
+  .wf-trust-item {}
+  .wf-trust-num {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .wf-trust-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: rgba(245,230,200,0.5);
+    display: block;
+    margin-top: 6px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .wf-footer {
+    background: #0a0a05;
+    padding: 30px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(212,160,23,0.15);
+  }
+  .wf-footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+  }
+  .wf-footer-copy {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    color: rgba(245,230,200,0.3);
+  }
+  .wf-footer-socials {
+    display: flex;
+    gap: 16px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: rgba(245,230,200,0.5);
+  }
+
+  /* responsive */
+  @media (max-width: 700px) {
+    .phone-wrap { gap: 24px; }
+    .wf-product-grid { grid-template-columns: 1fr; }
+    .wf-hero { flex-direction: column; }
+    .wf-hero-visual { width: 100%; }
+    .wf-trust { grid-template-columns: repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-logo">Zest<span>Up</span></div>
+  <div class="hero-sub">Energy Bars · Digital Presence</div>
+  <div class="hero-tagline">"Desi Roots. Pure Fuel."</div>
+</div>
+
+<nav class="nav">
+  <button class="nav-btn active" onclick="show('instagram')">📱 Instagram</button>
+  <button class="nav-btn" onclick="show('reel')">🎬 Reel</button>
+  <button class="nav-btn" onclick="show('whatsapp')">💬 WhatsApp</button>
+  <button class="nav-btn" onclick="show('website')">🌐 Website</button>
+</nav>
+
+<!-- ══════════════════════════════════
+     INSTAGRAM PROFILE
+══════════════════════════════════ -->
+<div id="instagram" class="section active">
+  <div class="section-title">Instagram Profile</div>
+  <div class="section-desc">@zestupbar · 1,247 followers · Live and growing</div>
+  <div class="phone-wrap">
+    <div>
+      <div class="phone-frame">
+        <div class="phone-notch"><div class="notch-camera"></div></div>
+        <div class="phone-screen ig-screen">
+          <!-- Status -->
+          <div class="ig-status">
+            <span>9:41</span>
+            <div class="ig-status-icons">
+              <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4zM13 18h-2v-2h2v2zm0-4h-2V9h2v5z"/></svg>
+            </div>
+          </div>
+          <!-- Top bar -->
+          <div class="ig-topbar">
+            <div class="ig-username-top">zestupbar <span class="lock">🔽</span></div>
+            <div class="ig-topbar-icons">
+              <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </div>
+          </div>
+          <!-- Profile -->
+          <div class="ig-profile-header">
+            <div class="ig-profile-row">
+              <div class="ig-avatar">
+                <div class="ig-avatar-inner">Z</div>
+              </div>
+              <div class="ig-stats">
+                <div><span class="ig-stat-num">23</span><span class="ig-stat-label">Posts</span></div>
+                <div><span class="ig-stat-num">1,247</span><span class="ig-stat-label">Followers</span></div>
+                <div><span class="ig-stat-num">312</span><span class="ig-stat-label">Following</span></div>
+              </div>
+            </div>
+            <div class="ig-bio-name">ZestUp Energy Bars ⚡</div>
+            <div class="ig-bio-cat">Health food · Local brand · Islamabad</div>
+            <div class="ig-bio-text">🇵🇰 100% Pakistani ingredients<br>⚡ Real energy. No sugar crash.<br>📦 60g bars · PKR 380<br>📍 Air University & NUST campus</div>
+            <div class="ig-bio-link">🔗 wa.me/+92zestupbar</div>
+            <div class="ig-buttons">
+              <div class="ig-btn ig-btn-blue">Follow</div>
+              <div class="ig-btn">Message</div>
+              <div class="ig-btn" style="flex:0.3">▼</div>
+            </div>
+          </div>
+          <!-- Highlights -->
+          <div class="ig-highlights">
+            <div class="ig-highlight">
+              <div class="ig-highlight-ring"><div class="ig-highlight-inner" style="background:#1A1A0E;">🌿</div></div>
+              <span class="ig-highlight-label">Ingredients</span>
+            </div>
+            <div class="ig-highlight">
+              <div class="ig-highlight-ring"><div class="ig-highlight-inner" style="background:#2a1a0e;">🏫</div></div>
+              <span class="ig-highlight-label">Campus</span>
+            </div>
+            <div class="ig-highlight">
+              <div class="ig-highlight-ring"><div class="ig-highlight-inner" style="background:#0e1a0e;">💪</div></div>
+              <span class="ig-highlight-label">Reviews</span>
+            </div>
+            <div class="ig-highlight">
+              <div class="ig-highlight-ring"><div class="ig-highlight-inner" style="background:#1a1200;">📦</div></div>
+              <span class="ig-highlight-label">How to Order</span>
+            </div>
+          </div>
+          <!-- Grid tabs -->
+          <div class="ig-grid-tabs">
+            <div class="ig-grid-tab active">
+              <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9H9V9h10v2zm-4 4H9v-2h6v2zm4-8H9V5h10v2z"/></svg>
+            </div>
+            <div class="ig-grid-tab">
+              <svg viewBox="0 0 24 24"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+            </div>
+            <div class="ig-grid-tab">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            </div>
+          </div>
+          <!-- Grid -->
+          <div class="ig-grid">
+            <div class="ig-post"><div class="ig-post-bg p1"><div class="ig-post-z">Z</div><div class="ig-post-overlay"><span class="ig-post-tag">New Drop</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p2">🌴<div class="ig-post-overlay"><span class="ig-post-tag">Coconut+Gur</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p3">🌿<div class="ig-post-overlay"><span class="ig-post-tag">Pure</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p4">⚡<div class="ig-post-overlay"><span class="ig-post-tag">Campus</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p5">🫙<div class="ig-post-overlay"><span class="ig-post-tag">Elaichi</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p6">💚<div class="ig-post-overlay"><span class="ig-post-tag">Desi</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p7">🌾<div class="ig-post-overlay"><span class="ig-post-tag">Oats</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p8">🇵🇰<div class="ig-post-overlay"><span class="ig-post-tag">Local</span></div></div></div>
+            <div class="ig-post"><div class="ig-post-bg p9">✨<div class="ig-post-overlay"><span class="ig-post-tag">Real</span></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">@zestupbar · Instagram</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     INSTAGRAM REEL
+══════════════════════════════════ -->
+<div id="reel" class="section">
+  <div class="section-title">Instagram Reel</div>
+  <div class="section-desc">1.4K likes · "What's actually inside ZestUp?" — viral content format</div>
+  <div class="phone-wrap">
+    <div>
+      <div class="phone-frame" style="background:#000;border-color:#222;">
+        <div class="phone-notch" style="background:#000;"><div class="notch-camera"></div></div>
+        <div class="phone-screen ig-reel-screen">
+          <div class="reel-video">
+            <div class="reel-bg-glow"></div>
+            <div class="reel-bar-visual">
+              <div class="reel-bar-img">
+                <div class="reel-bar-stripe"></div>
+                <div class="reel-bar-label">ZestUp</div>
+                <div class="reel-bar-sublabel">Energy Bars</div>
+              </div>
+              <div class="reel-ingredients">
+                <span class="reel-ing">🌴</span>
+                <span class="reel-ing">🌰</span>
+                <span class="reel-ing">🌾</span>
+                <span class="reel-ing">🫙</span>
+              </div>
+            </div>
+            <div class="reel-right-actions">
+              <div class="reel-action">
+                <span class="reel-action-icon">❤️</span>
+                <span class="reel-action-count">1.4K</span>
+              </div>
+              <div class="reel-action">
+                <span class="reel-action-icon">💬</span>
+                <span class="reel-action-count">84</span>
+              </div>
+              <div class="reel-action">
+                <span class="reel-action-icon">➦</span>
+                <span class="reel-action-count">312</span>
+              </div>
+              <div class="reel-action">
+                <span class="reel-action-icon">⋯</span>
+                <span class="reel-action-count"></span>
+              </div>
+            </div>
+            <div class="reel-bottom">
+              <div class="reel-username">
+                <strong>@zestupbar</strong>
+                <span class="reel-follow-btn">Follow</span>
+              </div>
+              <div class="reel-caption">Khairpur dates 🌴 Punjab almonds 🌰 Zero sugar. Real energy. <strong>Zest bhi, Josh bhi.</strong> 🇵🇰</div>
+              <div class="reel-hashtags">#ZestUp #DesiRootsPureFuel #HealthyPakistan #AirUniversity #NoSugar</div>
+              <div class="reel-music">🎵 &nbsp;Original sound · zestupbar</div>
+            </div>
+          </div>
+          <div class="reel-bar-bottom">
+            <span class="reel-nav">🏠</span>
+            <span class="reel-nav">🔍</span>
+            <span class="reel-nav active">▶️</span>
+            <span class="reel-nav">🛍️</span>
+            <span class="reel-nav" style="width:28px;height:28px;border-radius:50%;background:var(--night);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--gold);font-family:'Playfair Display',serif;font-weight:900;">Z</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">Instagram Reel · 1.4K Likes</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     WHATSAPP
+══════════════════════════════════ -->
+<div id="whatsapp" class="section">
+  <div class="section-title">WhatsApp Business</div>
+  <div class="section-desc">Product catalog + live order chat — @zestupbar</div>
+  <div class="phone-wrap">
+    <div>
+      <div class="phone-frame">
+        <div class="phone-notch"><div class="notch-camera"></div></div>
+        <div class="phone-screen wa-screen">
+          <div class="wa-header">
+            <span class="wa-back">‹</span>
+            <div class="wa-avatar-sm">Z</div>
+            <div class="wa-header-info">
+              <div class="wa-header-name">ZestUp Energy Bars</div>
+              <div class="wa-header-status">✓ Business Account · Online</div>
+            </div>
+            <div class="wa-header-icons">📞 ⋮</div>
+          </div>
+          <!-- Catalog Banner -->
+          <div class="wa-catalog-banner">
+            <div class="wa-catalog-logo">Z</div>
+            <div class="wa-catalog-info">
+              <div class="wa-catalog-name">ZestUp Energy Bars</div>
+              <div class="wa-catalog-desc">🇵🇰 Islamabad · Air University campus<br>100% Pakistani · No preservatives</div>
+            </div>
+            <span class="wa-catalog-badge">CATALOG</span>
+          </div>
+          <div class="wa-section-title">Our Products</div>
+          <!-- Products -->
+          <div class="wa-product">
+            <div class="wa-product-img wa-p1-bg"><span class="wa-product-img-z">Z</span></div>
+            <div class="wa-product-info">
+              <div class="wa-product-name">Classic Date + Almond</div>
+              <div class="wa-product-desc">Khairpur dates · Punjab almonds · Rolled oats · Cold-pressed oil · Zero refined sugar</div>
+              <div class="wa-product-price">PKR 380</div>
+            </div>
+            <div class="wa-product-actions" style="padding:10px 10px 10px 0;"><button class="wa-add-btn">Order</button></div>
+          </div>
+          <div class="wa-product">
+            <div class="wa-product-img wa-p2-bg"><span class="wa-product-img-z">Z</span></div>
+            <div class="wa-product-info">
+              <div class="wa-product-name">Coconut + Gur</div>
+              <div class="wa-product-desc">Desiccated coconut · Punjab jaggery · Dates · Almonds · Oats · No preservatives</div>
+              <div class="wa-product-price">PKR 380</div>
+            </div>
+            <div class="wa-product-actions" style="padding:10px 10px 10px 0;"><button class="wa-add-btn">Order</button></div>
+          </div>
+          <div class="wa-product">
+            <div class="wa-product-img wa-p3-bg"><span class="wa-product-img-z">Z</span></div>
+            <div class="wa-product-info">
+              <div class="wa-product-name">Spiced Cardamom</div>
+              <div class="wa-product-desc">Elaichi · Dates · Almonds · Gur · Cold-pressed coconut oil · Rolled oats</div>
+              <div class="wa-product-price">PKR 380</div>
+            </div>
+            <div class="wa-product-actions" style="padding:10px 10px 10px 0;"><button class="wa-add-btn">Order</button></div>
+          </div>
+          <!-- Chat -->
+          <div class="wa-section-title" style="margin-top:4px;">Recent Messages</div>
+          <div class="wa-chat-area">
+            <div class="wa-chat-recv">Hi! Can I order 2 Date+Almond bars? Delivering to AU Block C? 🙏</div>
+            <div class="wa-chat-msg">Absolutely! 2 × Classic Date+Almond = PKR 760. Delivering to AU Block C within 30 mins ⚡ Pay on delivery! <div class="wa-chat-time">11:42 ✓✓</div></div>
+            <div class="wa-chat-recv">Can I try the Cardamom flavor too? Heard it's amazing 😍</div>
+            <div class="wa-chat-msg">It's our most popular! Add it — PKR 380. Total: PKR 1,140. Coming your way! 🇵🇰 <div class="wa-chat-time">11:44 ✓✓</div></div>
+          </div>
+          <div class="wa-input-bar">
+            📎 &nbsp; Type a message...
+            <span class="wa-input-mic">🎤</span>
+          </div>
+        </div>
+      </div>
+      <div class="phone-label">WhatsApp Business Catalog</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     FULL WEBSITE
+══════════════════════════════════ -->
+<div id="website" class="section">
+  <div class="section-title">Brand Website</div>
+  <div class="section-desc">zestup.pk — Full desktop landing page</div>
+  <div class="desktop-section">
+    <div class="desktop-frame">
+      <div class="desktop-topbar">
+        <div class="web-dots">
+          <div class="dt-dot dt-r"></div>
+          <div class="dt-dot dt-y"></div>
+          <div class="dt-dot dt-g"></div>
+        </div>
+        <div class="desktop-url">
+          <span class="web-lock">🔒</span>
+          zestup.pk
+        </div>
+      </div>
+      <div class="website-full">
+        <!-- Nav -->
+        <div class="wf-nav">
+          <div class="wf-nav-logo">ZestUp ⚡</div>
+          <div class="wf-nav-links">
+            <span>Our Bars</span>
+            <span>Ingredients</span>
+            <span>Story</span>
+            <span>Reviews</span>
+          </div>
+          <button class="wf-nav-cta">Order via WhatsApp</button>
+        </div>
+        <!-- Hero -->
+        <div class="wf-hero">
+          <div class="wf-hero-text">
+            <div class="wf-hero-eyebrow">Pakistan's First · Student-Made · Energy Bar</div>
+            <div class="wf-hero-h1">Desi Roots.<br><em>Pure Fuel.</em></div>
+            <div class="wf-hero-tagline">"Zest bhi, Josh bhi."</div>
+            <div class="wf-hero-badges">
+              <span class="wf-badge">🌴 Khairpur Dates</span>
+              <span class="wf-badge">🌰 Punjab Almonds</span>
+              <span class="wf-badge">✅ Zero Sugar</span>
+              <span class="wf-badge">🇵🇰 100% Local</span>
+            </div>
+            <div class="wf-cta-row">
+              <button class="wf-btn-primary">Order Now — PKR 380</button>
+              <button class="wf-btn-secondary">See All Flavors</button>
+            </div>
+          </div>
+          <div class="wf-hero-visual">
+            <div class="wf-bar-big">Z</div>
+            <div class="wf-bar-tagline">Energy Bars</div>
+            <div class="wf-bar-ings">🌴 🌰 🌾 🫙</div>
+          </div>
+        </div>
+        <!-- Products -->
+        <div class="wf-products-section">
+          <div class="wf-products-eyebrow">Choose Your Fuel</div>
+          <div class="wf-products-title">Three Flavors. One Mission.</div>
+          <div class="wf-product-grid">
+            <div class="wf-product-card">
+              <div class="wf-product-img wf-p1">
+                <span class="wf-product-z">Z</span>
+                <span class="wf-product-badge">Best Seller</span>
+              </div>
+              <div class="wf-product-body">
+                <div class="wf-product-name-lg">Classic Date + Almond</div>
+                <div class="wf-product-flavor">Rich · Earthy · Original</div>
+                <div class="wf-product-tags">
+                  <span class="wf-product-tag">Khairpur Dates</span>
+                  <span class="wf-product-tag">Punjab Almonds</span>
+                  <span class="wf-product-tag">Zero Sugar</span>
+                </div>
+                <div class="wf-product-price-row">
+                  <span class="wf-product-price-lg">PKR 380</span>
+                  <button class="wf-order-btn">Order</button>
+                </div>
+              </div>
+            </div>
+            <div class="wf-product-card">
+              <div class="wf-product-img wf-p2">
+                <span class="wf-product-z">Z</span>
+                <span class="wf-product-badge">New</span>
+              </div>
+              <div class="wf-product-body">
+                <div class="wf-product-name-lg">Coconut + Gur</div>
+                <div class="wf-product-flavor">Tropical · Sweet · Light</div>
+                <div class="wf-product-tags">
+                  <span class="wf-product-tag">Desiccated Coconut</span>
+                  <span class="wf-product-tag">Punjab Gur</span>
+                  <span class="wf-product-tag">No Preservatives</span>
+                </div>
+                <div class="wf-product-price-row">
+                  <span class="wf-product-price-lg">PKR 380</span>
+                  <button class="wf-order-btn">Order</button>
+                </div>
+              </div>
+            </div>
+            <div class="wf-product-card">
+              <div class="wf-product-img wf-p3">
+                <span class="wf-product-z">Z</span>
+                <span class="wf-product-badge">Fan Fav</span>
+              </div>
+              <div class="wf-product-body">
+                <div class="wf-product-name-lg">Spiced Cardamom</div>
+                <div class="wf-product-flavor">Bold · Warm · Desi</div>
+                <div class="wf-product-tags">
+                  <span class="wf-product-tag">Elaichi</span>
+                  <span class="wf-product-tag">Khairpur Dates</span>
+                  <span class="wf-product-tag">100% Pakistani</span>
+                </div>
+                <div class="wf-product-price-row">
+                  <span class="wf-product-price-lg">PKR 380</span>
+                  <button class="wf-order-btn">Order</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Trust Stats -->
+        <div class="wf-trust">
+          <div class="wf-trust-item">
+            <span class="wf-trust-num">6</span>
+            <span class="wf-trust-label">Pakistani Ingredients</span>
+          </div>
+          <div class="wf-trust-item">
+            <span class="wf-trust-num">59%</span>
+            <span class="wf-trust-label">Gross Margin</span>
+          </div>
+          <div class="wf-trust-item">
+            <span class="wf-trust-num">0</span>
+            <span class="wf-trust-label">Preservatives</span>
+          </div>
+          <div class="wf-trust-item">
+            <span class="wf-trust-num">PKR 380</span>
+            <span class="wf-trust-label">vs PKR 1,100 imports</span>
+          </div>
+        </div>
+        <!-- Footer -->
+        <div class="wf-footer">
+          <div class="wf-footer-logo">ZestUp ⚡</div>
+          <div class="wf-footer-copy">© 2026 ZestUp Energy Bars · Air University Islamabad · 🇵🇰</div>
+          <div class="wf-footer-socials">
+            <span>@zestupbar</span>
+            <span>wa.me/zestup</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function show(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+</script>
+</body>
+</html>
